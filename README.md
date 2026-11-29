@@ -1,7 +1,7 @@
 # VortaForge organization defaults
 
 This repository contains the shared community-health guidance for the
-[VortaForge](https://github.com/vortaforge) organization and the README shown on
+[VortaForge](https://github.com/vortaforge-dev) organization and the README shown on
 its public organization profile. It complements, rather than replaces, the
 project-specific instructions in [vortaforge-dev/core](https://github.com/vortaforge-dev/core).
 
