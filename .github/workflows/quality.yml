@@ -6,7 +6,7 @@
 # reviewed, approved and merged with nothing having executed its tests.
 #
 # This repository carries the organisation's blocklist policy. A change here
-# decides who is refused by `vortaforge/core`'s guard, which means "the tests are
+# decides who is refused by `vortaforge-dev/core`'s guard, which means "the tests are
 # somewhere else, on another schedule" is not an acceptable answer for a change
 # to it.
 #

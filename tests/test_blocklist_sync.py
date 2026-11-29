@@ -23,7 +23,7 @@ import blocklist_sync  # noqa: E402
 
 
 def source_blocklist() -> dict:
-    """A minimal stand-in for vortaforge/core's blocklist/blocklist.json."""
+    """A minimal stand-in for vortaforge-dev/core's blocklist/blocklist.json."""
     return {
         "schema_version": 1,
         "updated_on": "2026-11-05",
