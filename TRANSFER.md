@@ -16,7 +16,7 @@ Date: 2026-10-11
 ## Status update (2026-10-29)
 
 This file is retained as the dated handover record above. It is **not** a
-current statement that the project is unmaintained: `vortaforge/core` has
+current statement that the project is unmaintained: `vortaforge-dev/core` has
 active commits and pull requests after 2026-10-11. Check that repository's
 recent history and open pull requests for the current maintenance state. The
 technical-debt warning remains a useful caution, but individual claims in it
@@ -30,7 +30,7 @@ preferred model is to keep `core` and this `.github` repository in the existing
 Owner, verify billing, settings, releases, and credential custody with two
 owners in place, and only then have the outgoing owner step down.
 
-The operational runbook is `HANDOVER.md` in `vortaforge/core`. Earlier text in
+The operational runbook is `HANDOVER.md` in `vortaforge-dev/core`. Earlier text in
 this file saying that all previous tokens, secrets, and permissions had been
 cleaned must not be treated as current proof: every token, App grant, deploy
 key, environment reviewer, webhook, and organization/repository/environment

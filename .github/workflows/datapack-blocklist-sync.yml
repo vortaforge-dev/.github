@@ -1,6 +1,6 @@
 # .github/workflows/datapack-blocklist-sync.yml
 #
-# Keeps the organisation-wide datapack blocklist in step with vortaforge/core
+# Keeps the organisation-wide datapack blocklist in step with vortaforge-dev/core
 # and profile-scans accounts that touch the organisation.
 #
 # Trust boundary:
@@ -11,7 +11,7 @@
 #     blog) for accounts that already appear in a PR/issue or an invitation -
 #     never private data, never a global GitHub search, never scraping;
 #   * a hit never blocks anyone automatically. It opens an issue for a human to
-#     resolve. The guard in vortaforge/core reads the *blocklist file*, and a
+#     resolve. The guard in vortaforge-dev/core reads the *blocklist file*, and a
 #     profile scan does not write to it -- so a hit has no effect on pull
 #     requests until a maintainer adds the account. (This comment used to claim
 #     the opposite: that PRs were "refused (fail-closed)" pending resolution.
@@ -74,7 +74,7 @@ jobs:
         # both-file checks that keep this workflow from committing no-ops.
         run: python3 -m unittest discover -s tests -v
 
-      - name: Check for drift against vortaforge/core
+      - name: Check for drift against vortaforge-dev/core
         id: drift
         shell: bash
         run: |
@@ -107,7 +107,7 @@ jobs:
           git config user.name "vortaforge-maintenance"
           git config user.email "actions@vortaforge.local"
           git add blocklist/blocklist.json generated/blocklist.json
-          git commit -m "chore(blocklist): mirror vortaforge/core blocklist [skip ci]"
+          git commit -m "chore(blocklist): mirror vortaforge-dev/core blocklist [skip ci]"
 
           # `main` is protected (ruleset "main": no direct pushes, PR required).
           # Everything short of a pull request has been tried against the real
@@ -144,7 +144,7 @@ jobs:
           else
             gh issue create --repo "${{ github.repository }}" \
               --title "Blocklist mirror is stale: merge automation/blocklist-mirror" \
-              --body "The scheduled sync found drift between vortaforge/core's blocklist and the mirror in this repository. The corrected mirror is already committed to the automation/blocklist-mirror branch; open the pull request: [review and open it](${pr_url}). main is protected and GitHub Actions is not permitted to create or approve pull requests here, deliberately: enabling that would let any workflow approve and merge its own pull request on the repository that holds the organisation's security policy. A maintainer merges this one. This issue is reused while it stays open."
+              --body "The scheduled sync found drift between vortaforge-dev/core's blocklist and the mirror in this repository. The corrected mirror is already committed to the automation/blocklist-mirror branch; open the pull request: [review and open it](${pr_url}). main is protected and GitHub Actions is not permitted to create or approve pull requests here, deliberately: enabling that would let any workflow approve and merge its own pull request on the repository that holds the organisation's security policy. A maintainer merges this one. This issue is reused while it stays open."
           fi
 
       - name: Collect accounts to profile-scan
@@ -215,7 +215,7 @@ jobs:
           lines = ["The public-profile scan matched accounts that look like datapack developers.",
                    "", "Policy: datapack developers are blocked organisation-wide",
                    "(maintainer decision 2026-11-05). Resolve each account below by either",
-                   "adding it to `blocked` in vortaforge/core's `blocklist/blocklist.json` or",
+                   "adding it to `blocked` in vortaforge-dev/core's `blocklist/blocklist.json` or",
                    "exempting it in `managed.accounts`.", "",
                    "| Account | Verdict | Matched tokens |", "|---|---|---|"]
           for result in report["results"]:
