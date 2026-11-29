@@ -3,7 +3,7 @@
 Thanks for wanting to help. This is the default guide for all VortaForge repositories.
 A repository may add its own `CONTRIBUTING.md`, which then takes priority. For the main
 monorepo see
-[`vortaforge/core`](https://github.com/vortaforge/core/blob/main/CONTRIBUTING.md).
+[`vortaforge-dev/core`](https://github.com/vortaforge-dev/core/blob/main/CONTRIBUTING.md).
 
 ## Before you start
 

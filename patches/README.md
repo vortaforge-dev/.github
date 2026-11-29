@@ -1,10 +1,10 @@
 # patches/
 
-The organisation-wide blocklist change set for `vortaforge/.github`, as a
+The organisation-wide blocklist change set for `vortaforge-dev/.github`, as a
 `git format-patch` mailbox.
 
 > [!IMPORTANT]
-> **Apply the `vortaforge/core` patch first.** This patch mirrors core's
+> **Apply the `vortaforge-dev/core` patch first.** This patch mirrors core's
 > `blocklist/blocklist.json`; applied to a tree whose core has not been
 > updated, the mirror will disagree with the source and the sync check fails.
 
@@ -17,7 +17,7 @@ Base commit: `bc8fca4`.
 ## Apply
 
 ```bash
-git clone https://github.com/vortaforge/.github.git
+git clone https://github.com/vortaforge-dev/.github.git
 cd .github
 git checkout -b datapack-blocklist
 git am /path/to/core/archived/patches-gh/*.patch

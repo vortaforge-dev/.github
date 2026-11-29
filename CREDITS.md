@@ -10,5 +10,5 @@
 
 - **Not verified:** links were rewritten by pattern; none were opened online.
 
-- **Verified for the consistency pass:** claims were checked against the public `vortaforge/core` tree, its `settings.gradle`, and its post-2026-10-11 commit/PR activity on 2026-10-29. No GitHub settings were changed from the audit environment.
+- **Verified for the consistency pass:** claims were checked against the public `vortaforge-dev/core` tree, its `settings.gradle`, and its post-2026-10-11 commit/PR activity on 2026-10-29. No GitHub settings were changed from the audit environment.
 - **Verified for handover preparation:** public account, organization, repository, contributor, fork, open-pull-request, and branch-head data were re-checked on 2026-10-29. No branch was pushed and no GitHub membership, billing, ownership, secret, environment, Pages, ruleset, or pull-request state was changed from the preparation environment. Naming a candidate in outreach material is not acceptance of ownership.

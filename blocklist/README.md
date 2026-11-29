@@ -1,7 +1,7 @@
 # blocklist/ (organisation-wide)
 
 **Generated. Do not edit by hand.** The source of truth is
-`vortaforge/core`'s `blocklist/blocklist.json`; this copy is written by
+`vortaforge-dev/core`'s `blocklist/blocklist.json`; this copy is written by
 `scripts/blocklist_sync.py` and committed by
 `.github/workflows/datapack-blocklist-sync.yml`.
 
@@ -16,14 +16,14 @@
 **Distribution and enforcement are different things.** This repository
 distributes the policy; it does not enforce it. Concretely:
 
-1. `vortaforge/core`'s guard (`scripts/repo/datapack_guard.py`) is the only
+1. `vortaforge-dev/core`'s guard (`scripts/repo/datapack_guard.py`) is the only
    component that enforces anything. It refuses pull requests from blocked
    logins, refuses blocked commit identities on push, and checks numeric user
    ids. The `datapack-approved` label clears `enforcement: review` entries only.
 2. This repository's sync workflow keeps the mirrored list current and opens an
    issue when the profile scan matches an account. It does not touch any other
    repository, and no other repository currently runs an equivalent guard.
-3. An account is only blocked by a human editing `vortaforge/core`'s blocklist.
+3. An account is only blocked by a human editing `vortaforge-dev/core`'s blocklist.
    The profile scan cannot block anyone by itself; it reports.
 
 ### What "organisation-wide" does and does not mean here
@@ -32,7 +32,7 @@ The list is organisation-*wide* in scope, not in reach:
 
 - One canonical list, mirrored to this repository so it is visible and
   reviewable where organisation policy usually lives.
-- Enforcement reach is **`vortaforge/core` only**. A blocked account can still
+- Enforcement reach is **`vortaforge-dev/core` only**. A blocked account can still
   open a pull request on another repository in the organisation; nothing
   checks it.
 - GitHub's organisation default community files do not propagate workflows, so
@@ -56,7 +56,7 @@ claim more than the first point.
 ## Changing the list
 
 ```bash
-# in a vortaforge/core checkout
+# in a vortaforge-dev/core checkout
 $EDITOR blocklist/blocklist.json
 python3 scripts/datapack_guard.py --audit-refs --blocklist
 
