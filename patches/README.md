@@ -1,35 +1,32 @@
 # patches/
 
-The organisation-wide blocklist change set for `vortaforge-dev/.github`, as a
-`git format-patch` mailbox.
+This directory retains a historical `git format-patch` snapshot of the
+organisation-wide blocklist rollout for provenance. It is not the maintained
+source of truth.
 
-> [!IMPORTANT]
-> **Apply the `vortaforge-dev/core` patch first.** This patch mirrors core's
-> `blocklist/blocklist.json`; applied to a tree whose core has not been
-> updated, the mirror will disagree with the source and the sync check fails.
+> [!WARNING]
+> **Do not apply the historical patch as-is.** It predates the current policy
+> and includes the retired profile-scanning workflow, helper code, and docs.
+> Applying it would reintroduce behavior removed from the maintained
+> repository. The patch file is intentionally preserved verbatim; the active
+> blocklist mirror and sync workflow are the versions in the current tree.
+> For recovery, review the current core blocklist and current implementation,
+> then selectively restore only the required mirror changes. Do not run
+> `git am` on this patch.
 
-| File | What it applies |
+| File | Historical contents |
 |---|---|
-| `0001-feat-blocklist-organisation-wide-datapack-blocklist-.patch` | Adds `blocklist/` (the generated mirror), `generated/blocklist.json`, `scripts/blocklist_sync.py` and `.github/workflows/datapack-blocklist-sync.yml`. |
+| `0001-feat-blocklist-organisation-wide-datapack-blocklist-.patch` | Original blocklist rollout mailbox, including the subsequently retired profile-scan path. |
 
-Base commit: `bc8fca4`.
+Base commit recorded in the mailbox: `bc8fca4`.
 
-## Apply
-
-```bash
-git clone https://github.com/vortaforge-dev/.github.git
-cd .github
-git checkout -b datapack-blocklist
-git am /path/to/core/archived/patches-gh/*.patch
-```
-
-## Verify after applying
+## Verify the maintained mirror
 
 ```bash
 python3 scripts/blocklist_sync.py --check --core ../core    # exit 0 = in step
 ```
 
 > [!NOTE]
-> `blocklist/blocklist.json` is generated. Run `--write --core ../core` instead
-> of editing it; the next sync workflow run will overwrite a hand edit and the
-> drift check will fail first.
+> `blocklist/blocklist.json` and `generated/blocklist.json` are maintained
+> mirrors. Run `--write --core ../core` instead of editing them by hand; the
+> sync check will report drift if they differ from core.
