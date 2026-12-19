@@ -163,5 +163,20 @@ class ProfileScanningRemoved(unittest.TestCase):
             self.assertNotIn(obsolete, workflow)
 
 
+class MirrorBranchProtection(unittest.TestCase):
+    """The automation branch may be refreshed, but races must fail closed."""
+
+    def test_mirror_push_uses_a_lease_for_the_fixed_branch(self):
+        workflow = (ROOT / ".github" / "workflows" / "datapack-blocklist-sync.yml").read_text(
+            encoding="utf-8")
+        self.assertIn('branch="automation/blocklist-mirror"', workflow)
+        self.assertIn('git ls-remote --exit-code --heads origin "refs/heads/${branch}"', workflow)
+        self.assertIn(
+            'git push --force-with-lease="refs/heads/${branch}:${expected}" origin "HEAD:${branch}"',
+            workflow,
+        )
+        self.assertNotIn("git push --force origin", workflow)
+
+
 if __name__ == "__main__":
     unittest.main()

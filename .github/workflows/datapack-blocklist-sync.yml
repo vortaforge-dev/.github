@@ -90,7 +90,13 @@ jobs:
           git commit -m "chore(blocklist): mirror vortaforge-dev/core blocklist [skip ci]"
 
           branch="automation/blocklist-mirror"
-          git push --force origin "HEAD:${branch}"
+          expected=""
+          if git ls-remote --exit-code --heads origin "refs/heads/${branch}" >/dev/null 2>&1; then
+            git fetch --no-tags origin "+refs/heads/${branch}:refs/remotes/origin/${branch}"
+            expected="$(git rev-parse "refs/remotes/origin/${branch}")"
+          fi
+          # Refuse to overwrite an update made after the fetch.
+          git push --force-with-lease="refs/heads/${branch}:${expected}" origin "HEAD:${branch}"
           pr_url="https://github.com/${{ github.repository }}/compare/main...${branch}?expand=1"
 
           if gh pr list --repo "${{ github.repository }}" --head "$branch" \
